@@ -10,6 +10,11 @@ void main(List<String> arguments) {
       help: 'Path to the puzzle input file (default: inputs/d<day>.txt).',
     )
     ..addOption(
+      'raw',
+      abbr: 'r',
+      help: 'Raw puzzle input string (cannot be used with --input).',
+    )
+    ..addOption(
       'part',
       abbr: 'p',
       allowed: ['1', '2', 'all'],
@@ -37,6 +42,11 @@ void main(List<String> arguments) {
     exit(0);
   }
 
+  if (args['raw'] != null && args['input'] != null) {
+    stderr.writeln('Error: Cannot use both --input (-i) and --raw (-r) at the same time.');
+    exit(64);
+  }
+
   final dayNumber = int.tryParse(args.rest.first);
   if (dayNumber == null) {
     stderr.writeln('Error: Day must be a valid integer (got "${args.rest.first}").');
@@ -49,14 +59,19 @@ void main(List<String> arguments) {
     exit(1);
   }
 
-  final inputPath = (args['input'] as String?) ?? 'inputs/d$dayNumber.txt';
-  final file = File(inputPath);
-  if (!file.existsSync()) {
-    stderr.writeln('Error: Input file not found at "$inputPath".');
-    exit(66);
+  final String input;
+  if (args['raw'] != null) {
+    input = args['raw'] as String;
+  } else {
+    final inputPath = (args['input'] as String?) ?? 'inputs/d$dayNumber.txt';
+    final file = File(inputPath);
+    if (!file.existsSync()) {
+      stderr.writeln('Error: Input file not found at "$inputPath".');
+      exit(66);
+    }
+    input = file.readAsStringSync();
   }
 
-  final input = file.readAsStringSync();
   final part = args['part'] as String;
 
   print('=== Advent of Code 2026 - Day $dayNumber ===');

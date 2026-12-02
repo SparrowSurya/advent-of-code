@@ -18,6 +18,6 @@ Solutions for [Advent of Code 2026](https://adventofcode.com/2026) written in Da
 Running Part 1 with the default input (`inputs/d3.txt`):
 
 ```text
-$ ./2026 3
+$ dart run bin/y2023.dart 3
 === Advent of Code 2026 - Day 3 ===
 Part 1: 54321 (0.42ms)
